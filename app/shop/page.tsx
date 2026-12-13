@@ -68,8 +68,12 @@ export const metadata: Metadata = {
 
 export default async function ShopPage() {
   const allProducts = await getProductsWithFlags();
-  const sakuraDragon = allProducts.filter((p) => p.id.startsWith("apertos-sakura-dragon"));
-  const womensProducts = allProducts.filter((p) => p.collections?.includes("womens"));
+  const sakuraDragon = allProducts.filter(
+    (p) => p.id.startsWith("apertos-sakura-dragon") && p.category !== "Outerwear"
+  );
+  const womensProducts = allProducts.filter(
+    (p) => p.collections?.includes("womens") && p.category !== "Outerwear"
+  );
   const ogProducts = allProducts
     .filter((p) => !p.id.startsWith("apertos-sakura-dragon") && p.category !== "Outerwear")
     .sort((a, b) => {
