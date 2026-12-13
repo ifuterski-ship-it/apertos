@@ -11,7 +11,7 @@ const homepageDescription =
 const homepageKeywords = siteKeywords;
 
 const homeImages = {
-  newCollection: "/products/new-collection-hero.jpeg",
+  newCollection: "/products/holiday-hero.png",
   lifestyle: "/products/lifestyle-hoodie.jpeg",
   kids: "/products/kids-hoodie-lifestyle.jpeg",
   sponsoredAthlete: "/fighters/abel-biju.jpg"
@@ -76,7 +76,7 @@ export default function HomePage() {
       >
         <Image
           src={homeImages.newCollection}
-          alt="Apertos Fightwear new collection"
+          alt="Apertos athletes wearing fightwear in a festive holiday portrait"
           fill
           sizes="100vw"
           className="object-cover object-center"
@@ -86,13 +86,13 @@ export default function HomePage() {
 
         <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
           <p className="mb-5 text-[11px] uppercase tracking-[0.55em] text-crimson">
-            Apertos Fightwear — New Collection
+            Apertos Fightwear — Holiday Offer
           </p>
           <h1 className="font-display text-5xl uppercase leading-none tracking-[0.04em] text-white sm:text-6xl md:text-7xl lg:text-8xl">
-            New Collection
+            Enjoy 20% Off
           </h1>
           <p className="mt-6 max-w-md text-sm uppercase leading-7 tracking-[0.2em] text-neutral-200">
-            BJJ rash guards, MMA shorts and no-gi sets engineered for grapplers who train seriously.
+            Enjoy 20% off all items until January 1, 2027. Use code APERTOS20 at checkout.
           </p>
           <div className="mt-10 flex flex-wrap gap-4">
             <Link
