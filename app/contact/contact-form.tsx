@@ -14,27 +14,31 @@ export function ContactForm() {
     setIsSubmitting(true);
     setStatus(null);
 
-    const response = await fetch("/api/contact", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({ name, email, message })
-    });
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ name, email, message })
+      });
 
-    const result = (await response.json()) as { ok?: boolean; message?: string };
+      const result = (await response.json()) as { ok?: boolean; message?: string };
 
-    if (!response.ok || !result.ok) {
-      setStatus(result.message ?? "Unable to send your message right now.");
+      if (!response.ok || !result.ok) {
+        setStatus(result.message ?? "Unable to send your message right now.");
+        return;
+      }
+
+      setStatus("Message sent. We will get back to you soon.");
+      setName("");
+      setEmail("");
+      setMessage("");
+    } catch {
+      setStatus("Unable to send your message right now. Please email info@apertosfightwear.com.");
+    } finally {
       setIsSubmitting(false);
-      return;
     }
-
-    setStatus("Message sent. We will get back to you soon.");
-    setName("");
-    setEmail("");
-    setMessage("");
-    setIsSubmitting(false);
   };
 
   return (
